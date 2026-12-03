@@ -57,6 +57,7 @@ Use the CSV from preparation. In BigQuery Explorer, select the exercise dataset 
 
 - Source: **Upload**, select `taxi_zone_lookup.csv`, format **CSV**.
 - Destination: your project, `taxi_analytics`, table **`w12_dim_zones`**.
+- Table type: **Native table**. BigQuery copies the CSV records into its own storage. An external table would instead reference data stored elsewhere, such as Cloud Storage.
 - Under **Schema**, select **Auto detect**, then create the table.
 
 **What does Auto detect mean?** A table's **schema** defines its column names and data types. A CSV contains text values but does not explicitly declare SQL data types. With Auto detect enabled, BigQuery examines the file and attempts to infer the header and suitable types, so you do not have to enter every column manually.
