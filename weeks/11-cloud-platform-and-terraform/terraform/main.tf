@@ -29,3 +29,9 @@ resource "google_storage_bucket" "raw_taxi" {
 # Read the documentation linked in Part 3 to write the resource block.
 # A dataset groups BigQuery tables and views; it is not a storage bucket.
 # The project is inherited from the Google provider above.
+# A dataset groups BigQuery tables and views; it is not a storage bucket.
+# The project is inherited from the Google provider above.
+resource "google_bigquery_dataset" "taxi_analytics" {
+  dataset_id = "taxi_analytics"
+  location   = "EU"
+}
