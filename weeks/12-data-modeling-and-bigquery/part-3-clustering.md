@@ -91,8 +91,6 @@ The relevant size is the data in BigQuery, not the compressed Parquet file's dow
 
 Both queries processed **100 MB**, so clustering did not reduce the amount of data scanned in this test. The second query finished faster, but one run cannot tell us why: BigQuery's available resources and scheduling can vary between executions.
 
-Run each query a few times with cached results disabled. If the faster table changes between runs, the difference is probably normal timing variation. If one consistently finishes faster, you have evidence of a timing advantage for this test—but still no reduction in bytes scanned.
-
 For this exercise, record both bytes processed and duration. Avoid concluding that clustering helped just because one run was faster.
 
 ## 5. Optional experiment: increase the data size
