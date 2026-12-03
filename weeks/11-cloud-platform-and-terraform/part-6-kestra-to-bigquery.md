@@ -32,6 +32,35 @@ If you already cleaned up, recreate the resources with the original Terraform co
 
 Record the **project ID**, **bucket name**, **dataset ID**, and **dataset location**. A dataset groups tables; it does not yet contain taxi records merely because Terraform created it.
 
+### Start Docker and open Kestra
+
+Start **Docker Desktop** and wait until it is running. If you use Docker Engine without Docker Desktop, make sure the engine is running.
+
+From the **repository root** (the folder containing `weeks/`), run:
+
+```sh
+cd weeks/05-workflow-orchestration
+docker compose -f compose.yaml -f ../11-cloud-platform-and-terraform/compose.gcp.yaml up -d kestra
+```
+
+If you are already in `weeks/05-workflow-orchestration`, skip the `cd` command. We use this folder because it contains the existing Kestra setup; the Week 11 Compose extension adds the Google Cloud key mount.
+
+Check the containers from the same directory:
+
+```sh
+docker compose -f compose.yaml -f ../11-cloud-platform-and-terraform/compose.gcp.yaml ps
+```
+
+Once Kestra is ready, open [http://localhost:8080](http://localhost:8080) and log in with your Week 5 credentials. If you changed `KESTRA_PORT` in `.env`, use that port instead.
+
+If startup reports that `KESTRA_GCP_KEY_FILE` is missing, add the absolute path to your **pipeline service-account JSON key** in `weeks/05-workflow-orchestration/.env`, for example:
+
+```dotenv
+KESTRA_GCP_KEY_FILE=/absolute/path/to/kestra-week11.json
+```
+
+Replace this example with your actual file path, then rerun the startup command. Keep the other Week 5 `.env` settings. Always use both `-f` options when recreating Kestra for this exercise so the key mount remains available.
+
 ## 2. Add the pipeline's BigQuery permissions
 
 Keep the existing `kestra-week11` service account and JSON key. Changing permissions does not require another key.

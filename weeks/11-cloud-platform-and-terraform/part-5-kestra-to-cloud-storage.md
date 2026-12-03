@@ -89,12 +89,26 @@ KESTRA_GCP_KEY_FILE=/Users/YOUR_USERNAME/.config/deng/keys/kestra-week11.json
 
 On Windows, use your actual path with forward slashes, for example `C:/Users/YOUR_USERNAME/.config/deng/keys/kestra-week11.json`. Replace the example username. If the path contains spaces, surround its value with double quotes. The existing `.env` is ignored by Git.
 
-Open a terminal at the **repository root**, then run:
+**Start Docker Desktop first** and wait until it is running. If you use Docker Engine without Docker Desktop, make sure the engine is running.
+
+Open a terminal at the **repository root** (the folder containing `weeks/`), then run:
 
 ```sh
 cd weeks/05-workflow-orchestration
 docker compose -f compose.yaml -f ../11-cloud-platform-and-terraform/compose.gcp.yaml up -d kestra
 ```
+
+If your terminal is already in `weeks/05-workflow-orchestration`, skip the `cd` command. Use this same startup command when returning to Part 5 or Part 6 later.
+
+Check the containers from that Week 5 directory:
+
+```sh
+docker compose -f compose.yaml -f ../11-cloud-platform-and-terraform/compose.gcp.yaml ps
+```
+
+Once Kestra is ready, open [http://localhost:8080](http://localhost:8080) and log in with your Week 5 Kestra credentials. If you configured a different `KESTRA_PORT` in `.env`, use that port instead.
+
+If startup reports that `KESTRA_GCP_KEY_FILE` is missing, add the absolute path to your **pipeline service-account JSON key** in the Week 5 `.env` as shown above, then rerun the startup command.
 
 | Part of the command | Meaning |
 |---|---|
